@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dewaka Databases MiChat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="https://i.postimg.cc/L59dbbkt/20251202131914450.png" type="image/png">
+    
+    <style>
+        /* --- RESET & BASIC SETUP --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #050505; /* Background sangat gelap */
+            color: #cccccc;
+            font-size: 14px;
+            padding: 20px;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* --- MAIN CONTAINER --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: #121212;
+            border: 1px solid #333;
+        }
+
+        /* --- HEADER BAR --- */
+        .top-bar {
+            background-color: #1c2e4a; /* Warna biru gelap header */
+            padding: 10px 15px;
+            border-bottom: 1px solid #333;
+            color: #fff;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .sub-text {
+            display: block;
+            font-size: 11px;
+            color: #aab;
+            margin-top: 3px;
+            font-weight: normal;
+        }
+
+        /* --- LAYOUT GRID (Sidebar User & Main Content) --- */
+        .post-layout {
+            display: flex;
+            min-height: 600px;
+        }
+
+        /* --- SIDEBAR USER (KIRI) --- */
+        .user-sidebar {
+            width: 200px;
+            background-color: #161616;
+            border-right: 1px solid #2a2a2a;
+            padding: 20px 10px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .user-crown {
+            color: #ffea00; /* Warna Emas Mahkota */
+            font-size: 14px;
+            margin-right: 5px;
+        }
+
+        .username {
+            color: #ff0000; /* Warna Merah nama user */
+            font-weight: bold;
+            font-size: 16px;
+            text-shadow: 0 0 5px rgba(255, 0, 0, 0.3);
+        }
+
+        .avatar-frame {
+            margin: 15px auto;
+            width: 100px;
+            height: 100px;
+            overflow: hidden;
+            border: 2px solid #333;
+        }
+
+        .avatar-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* BINTANG */
+        .stars {
+            color: #ffea00;
+            margin: 10px 0;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* ONLINE STATUS */
+        .status-dot {
+            display: inline-block;
+            width: 5px;
+            height: 5px;
+            background-color: #00ff00;
+            border-radius: 50%;
+            margin-left: 10px;
+        }
+
+        /* GOD BADGE */
+        .rank-badge {
+            background: linear-gradient(to bottom, #333, #000);
+            border: 1px solid #ffea00;
+            color: #ffea00;
+            font-weight: bold;
+            padding: 5px;
+            width: 80%;
+            margin: 10px auto;
+            text-transform: uppercase;
+            font-family: 'Times New Roman', serif;
+            letter-spacing: 2px;
+            box-shadow: 0 0 5px #ffea00;
+            position: relative;
+        }
+        
+        /* Wing effect simulation for the badge */
+        .rank-badge::before, .rank-badge::after {
+            content: '—';
+            color: #777;
+            margin: 0 5px;
+        }
+
+        .user-stats {
+            margin-top: 20px;
+            text-align: left;
+            font-size: 11px;
+            color: #888;
+            padding-left: 15px;
+        }
+        
+        .user-stats div { margin-bottom: 4px; }
+        .reputation { color: #00ff00; font-weight: bold; }
+
+        /* --- MAIN CONTENT (KANAN) --- */
+        .post-content {
+            flex-grow: 1;
+            padding: 20px;
+            background-color: #121212;
+            position: relative;
+        }
+
+        .timestamp {
+            font-size: 11px;
+            color: #555;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .post-number { color: #fff; font-weight: bold; }
+
+        .center-logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .center-logo img {
+            width: 120px;
+            filter: sepia(100%) hue-rotate(10deg) saturate(300%); /* Efek emas */
+        }
+
+        .logo-text {
+            text-align: center;
+            color: #ffea00; /* Gold */
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 10px;
+            line-height: 1.4;
+        }
+
+        .post-desc {
+            text-align: center;
+            margin: 20px 0;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        /* --- CODE BOX (FILE INFO) --- */
+        .code-box {
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 12px;
+            color: #aaa;
+            position: relative;
+            margin-bottom: 20px;
+            border-left: 4px solid #333; /* Default border */
+        }
+
+        /* Garis biru di kanan seperti di gambar */
+        .code-box::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            bottom: 10px;
+            right: 10px;
+            width: 6px;
+            background-color: #2b4e85;
+            border-radius: 3px;
+        }
+
+        .code-title {
+            color: #fff;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .code-line {
+            display: flex;
+            margin-bottom: 2px;
+        }
+        
+        .code-key { width: 200px; color: #ccc; }
+        .code-dots { margin-right: 10px; color: #666; }
+        .code-val { color: #fff; }
+
+        /* --- BUTTONS & HIDDEN CONTENT --- */
+        .action-links {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .btn-link {
+            display: block;
+            margin: 10px auto;
+            color: #ff0000;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-link:hover { text-decoration: underline; }
+
+        .spoiler-bar {
+            background-color: #252525;
+            border: 1px solid #333;
+            padding: 8px 15px;
+            color: #ccc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .hidden-content-box {
+            border: 1px dashed #444;
+            padding: 20px;
+            text-align: center;
+            background-color: #161616;
+            margin-top: 30px;
+        }
+
+        .hidden-title {
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .credits-btn {
+            background-color: #3b5998;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.3s;
+        }
+
+        .credits-btn:hover { background-color: #4c70ba; }
+
+        /* Utility */
+        .f-right { float: right; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="top-bar">
+            Transactions of Letters and Documents to the MiChat of Indonesia 679K
+            <span class="sub-text">by Dewaka- Friday September 9, 2025 at 01:21 PM</span>
+        </div>
+
+        <div class="post-layout">
+            <aside class="user-sidebar">
+                <div class="username">
+                    <i class="fa-solid fa-crown user-crown"></i>Dewaka
+                </div>
+
+                <div class="avatar-frame">
+                    <img src="https://i.postimg.cc/L59dbbkt/20251202131914450.png" alt="Bjorka Avatar">
+                </div>
+
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <span class="status-dot"></span>
+                </div>
+
+                <div class="rank-badge">
+                   GOD
+                </div>
+
+                <div class="user-stats">
+                    <div>Posts: <span class="f-right">16</span></div>
+                    <div>Threads: <span class="f-right">6</span></div>
+                    <div>Joined: <span class="f-right">Aug 2020</span></div>
+                    <div>Reputation: <span class="f-right reputation">440</span></div>
+                </div>
+            </aside>
+
+            <main class="post-content">
+                <div class="timestamp">
+                    <span>11 hours ago (This post was last modified: 10 hours ago by Dewaka.)</span>
+                    <span class="post-number">#1</span>
+                </div>
+
+                <div class="center-logo">
+                    <div style="font-size: 80px; color: #161616;">
+                        <img src="https://i.postimg.cc/mrsmjFyM/1767088621477.png" style="width:100px; filter: drop-shadow(0 0 5px gold);">
+                    </div>
+                    <div class="logo-text">
+                        THE OF MiChat<br>
+                        INDONESIA<br>
+                        <span style="font-size: 12px; color: #aaa; text-transform: none;">MiChat of the Republic of Indonesia</span>
+                    </div>
+                </div>
+
+                <div class="post-desc">
+                    The MiChat app was first launched in 2018. It was developed by MiChat PTE Limited, a Singapore-based company. In 2020, the app was misused by the Republic of Indonesia, and run by a woman who was promoting "SEX" and "STOP BEING AN IDIOT!"
+                </div>
+
+                <div class="code-box">
+                    <div class="code-title">File Information</div>
+                    
+                    <div class="code-line">
+                        <span class="code-key">Compressed</span><span class="code-dots">...................</span><span class="code-val">40 MB</span>
+                    </div>
+                    <div class="code-line">
+                        <span class="code-key">Uncompressed</span><span class="code-dots">.................</span><span class="code-val">189 MB</span>
+                    </div>
+                    <div class="code-line">
+                        <span class="code-key">Total</span><span class="code-dots">........................</span><span class="code-val">679,180</span>
+                    </div>
+                    <div class="code-line">
+                        <span class="code-key">Breach date</span><span class="code-dots">..................</span><span class="code-val">Sept, 2025</span>
+                    </div>
+                    <div class="code-line">
+                        <span class="code-key">Format</span><span class="code-dots">.......................</span><span class="code-val">CSV</span>
+                    </div>
+                    <div class="code-line">
+                        <span class="code-key">Compromised data</span><span class="code-dots">.....................
+                      </span><span class="code-val">NAME, KTP, NO, IP</span>
+                    </div>
+                    <div class="code-line">
+                        <span class="code-key">Country</span><span class="code-dots">......................</span><span class="code-val">Indonesia</span>
+                    </div>
+                    <div class="code-line">
+                        <span class="code-key">File sharing</span><span class="code-dots">.................</span><span class="code-val">ZIP</span>
+                    </div>
+                </div>
+
+                <div class="action-links">
+                    <span class="btn-link">SAMPLE</span>
+                </div>
+
+                <div class="spoiler-bar">
+                    <span>Spoiler</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+
+                <div class="action-links">
+                    <span class="btn-link">HACKED BY DEWAKA</span>
+                </div>
+
+                <div class="hidden-content-box">
+                    <div class="hidden-title">BUY DATABASES</div>
+                    <div style="border-top: 1px dotted #555; margin: 10px 0;"></div>
+                    <button class="credits-btn" onclick="unlockContent()">Unlock for 8 credits</button>
+                    <div style="text-align: right; margin-top: 5px;">
+                        <i class="fa-solid fa-eye" style="color: #555;"></i>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // FUNGSI SIMPEL JAVASCRIPT
+        function unlockContent() {
+            const btn = document.querySelector('.credits-btn');
+            if(confirm("Are you sure you want to spend 8 credits to unlock this content?")) {
+                btn.textContent = "Unlocking...";
+                btn.style.backgroundColor = "#555";
+                
+                setTimeout(() => {
+                    btn.textContent = "https://payment-dewaka.vercel.app/";
+                    btn.style.backgroundColor = "#28a745"; // Warna hijau
+                    btn.onclick = null; // Matikan tombol setelah klik
+                }, 1500);
+            }
+        }
+    </script>
+</body>
+</html>
